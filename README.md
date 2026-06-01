@@ -1,0 +1,2 @@
+# kotomunustore
+Affiliate Marketing Project
