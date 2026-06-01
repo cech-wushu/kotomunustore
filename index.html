@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- ============================================================
+       META & SEO
+  ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koleksi Affiliate Shopee – Produk Pilihan Terbaik</title>
+  <meta name="description" content="Temukan produk pilihan terbaik dari Shopee dengan harga menarik. Katalog affiliate terpercaya untuk perabot rumah, pakaian, bayi & anak, dan kecantikan." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Koleksi Affiliate Shopee – Produk Pilihan Terbaik" />
+  <meta property="og:description" content="Temukan produk pilihan terbaik dari Shopee dengan harga menarik." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://cf.shopee.co.id/file/sg-11134004-7rdyk-m40bnjikn7xg41" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --shopee-orange:    #EE4D2D;
+      --shopee-orange-dk: #C73E24;
+      --shopee-orange-lt: #FFF0ED;
+      --shopee-orange-md: #FFA07A;
+
+      --bg:        #F7F7F8;
+      --surface:   #FFFFFF;
+      --surface-2: #FFF8F6;
+      --border:    #EAEAEA;
+
+      --text-primary:   #1A1A2E;
+      --text-secondary: #6B6B80;
+      --text-muted:     #A0A0B0;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+
+      --shadow-sm: 0 2px 8px rgba(238,77,45,.08);
+      --shadow-md: 0 6px 24px rgba(238,77,45,.12);
+      --shadow-lg: 0 16px 48px rgba(238,77,45,.18);
+
+      --transition: .22s cubic-bezier(.4,0,.2,1);
+
+      --nav-h: 72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 5vw;
+      gap: 20px;
+      transition: box-shadow var(--transition);
+    }
+    #navbar.scrolled { box-shadow: var(--shadow-md); }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .nav-brand .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--shopee-orange);
+      border-radius: var(--radius-sm);
+      display: grid; place-items: center;
+      font-size: 18px;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(238,77,45,.35);
+    }
+    .nav-brand h1 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--shopee-orange);
+      white-space: nowrap;
+    }
+
+    /* search in nav */
+    .nav-search {
+      flex: 1;
+      max-width: 480px;
+      position: relative;
+      margin-left: auto;
+    }
+    .nav-search input {
+      width: 100%;
+      padding: 10px 16px 10px 42px;
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: .875rem;
+      color: var(--text-primary);
+      background: var(--bg);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .nav-search input:focus {
+      border-color: var(--shopee-orange);
+      box-shadow: 0 0 0 3px rgba(238,77,45,.12);
+      background: #fff;
+    }
+    .nav-search .search-icon {
+      position: absolute;
+      left: 14px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       HERO / HEADER
+    ============================================================ */
+    #hero {
+      background: linear-gradient(135deg, #EE4D2D 0%, #FF7043 55%, #FFA040 100%);
+      padding: 72px 5vw 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* decorative blobs */
+    #hero::before, #hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      opacity: .18;
+      background: #fff;
+    }
+    #hero::before { width: 340px; height: 340px; top: -120px; left: -80px; }
+    #hero::after  { width: 260px; height: 260px; bottom: -100px; right: -60px; }
+
+    #hero h2 {
+      font-size: clamp(1.75rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -.5px;
+      position: relative;
+    }
+    #hero p {
+      margin-top: 12px;
+      font-size: clamp(.9rem, 2vw, 1.05rem);
+      color: rgba(255,255,255,.88);
+      font-weight: 400;
+      position: relative;
+    }
+
+    /* stat badges */
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .stat-badge {
+      background: rgba(255,255,255,.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 50px;
+      padding: 8px 20px;
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* ============================================================
+       FILTER BAR
+    ============================================================ */
+    #filter-bar {
+      padding: 28px 5vw 0;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-btn {
+      padding: 9px 20px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: .83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .filter-btn:hover {
+      border-color: var(--shopee-orange);
+      color: var(--shopee-orange);
+    }
+    .filter-btn.active {
+      background: var(--shopee-orange);
+      border-color: var(--shopee-orange);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(238,77,45,.3);
+    }
+    .filter-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      font-size: .7rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .filter-btn.active .filter-count {
+      background: rgba(255,255,255,.25);
+      color: #fff;
+    }
+    .filter-btn:not(.active) .filter-count {
+      background: var(--shopee-orange-lt);
+      color: var(--shopee-orange);
+    }
+
+    /* ============================================================
+       RESULTS INFO
+    ============================================================ */
+    #results-info {
+      padding: 20px 5vw 0;
+      font-size: .83rem;
+      color: var(--text-secondary);
+    }
+    #results-info span { color: var(--shopee-orange); font-weight: 700; }
+
+    /* ============================================================
+       PRODUCT GRID
+    ============================================================ */
+    #products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      padding: 24px 5vw 60px;
+    }
+
+    /* ---- PRODUCT CARD ---- */
+    .product-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      animation: fadeUp .4s ease both;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(238,77,45,.2);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* image wrapper */
+    .card-image-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: var(--shopee-orange-lt);
+    }
+    .card-image-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+    .product-card:hover .card-image-wrap img {
+      transform: scale(1.06);
+    }
+
+    /* category badge on image */
+    .card-category-badge {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(6px);
+      color: var(--shopee-orange);
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      border: 1px solid rgba(238,77,45,.2);
+    }
+
+    /* card body */
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+    .card-name {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-desc {
+      font-size: .78rem;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* rating */
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .78rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .stars { color: #FFB800; letter-spacing: 1px; font-size: .8rem; }
+    .rating-value { font-weight: 700; color: var(--text-primary); }
+
+    /* buy button */
+    .btn-buy {
+      display: block;
+      width: 100%;
+      padding: 11px 0;
+      background: var(--shopee-orange);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      letter-spacing: .3px;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+    .btn-buy::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background .15s;
+    }
+    .btn-buy:hover {
+      background: var(--shopee-orange-dk);
+      box-shadow: 0 6px 20px rgba(238,77,45,.4);
+      transform: translateY(-1px);
+    }
+    .btn-buy:active { transform: translateY(0); }
+
+    /* ---- EMPTY STATE ---- */
+    #empty-state {
+      display: none;
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-muted);
+    }
+    #empty-state .empty-icon { font-size: 4rem; margin-bottom: 16px; }
+    #empty-state p { font-size: .95rem; }
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    #back-to-top {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 48px; height: 48px;
+      background: var(--shopee-orange);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      z-index: 200;
+      font-size: 1.2rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    #back-to-top.visible { display: flex; }
+    #back-to-top:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--text-primary);
+      color: rgba(255,255,255,.65);
+      padding: 40px 5vw 28px;
+      font-size: .82rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand h3 {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .footer-brand span {
+      font-size: .75rem;
+      opacity: .6;
+    }
+    .disclaimer {
+      max-width: 440px;
+      font-size: .76rem;
+      line-height: 1.7;
+      background: rgba(255,255,255,.05);
+      border-left: 3px solid var(--shopee-orange);
+      padding: 10px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .footer-copy {
+      padding-top: 20px;
+      text-align: center;
+      font-size: .76rem;
+      opacity: .5;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1100px) {
+      #products-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 820px) {
+      #products-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      #hero { padding: 52px 5vw 60px; }
+    }
+    @media (max-width: 540px) {
+      #products-grid { grid-template-columns: 1fr; gap: 14px; }
+      .nav-brand h1 { display: none; }
+      #filter-bar { gap: 8px; }
+      .filter-btn { padding: 8px 14px; font-size: .78rem; }
+      #back-to-top { bottom: 18px; right: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar" role="navigation" aria-label="Navigasi Utama">
+    <div class="nav-brand">
+      <div class="logo-icon" aria-hidden="true">🛍</div>
+      <h1>Koleksi Kotomunu Store</h1>
+    </div>
+
+    <div class="nav-search">
+      <!-- SVG search icon -->
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Cari produk, kategori, atau deskripsi…"
+        aria-label="Cari produk"
+        autocomplete="off"
+      />
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <header id="hero" role="banner">
+    <h2>Temukan Produk Pilihan Terbaik</h2>
+    <p>Koleksi affiliate Shopee dengan kualitas terjamin</p>
+
+    <div class="hero-stats">
+      <div class="stat-badge">🛒 <span id="stat-total">0</span> Produk</div>
+      <div class="stat-badge">📦 4 Kategori</div>
+      <div class="stat-badge">⭐ Rating Tinggi</div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       FILTER BAR
+  ============================================================ -->
+  <section id="filter-bar" aria-label="Filter Kategori"></section>
+
+  <!-- ============================================================
+       RESULTS INFO
+  ============================================================ -->
+  <div id="results-info" role="status" aria-live="polite"></div>
+
+  <!-- ============================================================
+       PRODUCTS GRID
+  ============================================================ -->
+  <main id="products-grid" aria-label="Daftar Produk">
+    <div id="empty-state" aria-live="polite">
+      <div class="empty-icon">🔍</div>
+      <p>Tidak ada produk yang ditemukan.<br>Coba kata kunci lain.</p>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       BACK TO TOP
+  ============================================================ -->
+  <button id="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">▲</button>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>🛍 Koleksi Kotomunu Store</h3>
+        <span>Produk pilihan terbaik untuk Anda</span>
+      </div>
+      <div class="disclaimer" role="note">
+        ⚠️ <strong style="color:#fff;">Disclaimer:</strong>
+        Sebagian link pada website ini merupakan link affiliate.
+        Kami akan berikan yang terbaik dan beberapa rekomendasi barang kebutuhan bagi Anda.
+      </div>
+    </div>
+    <div class="footer-copy">
+      © 2026 Koleksi Kotomunu Store. Semua hak dilindungi.
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ============================================================
+       DATA PRODUK
+       Tambahkan produk baru cukup dengan menambahkan objek baru
+       ke dalam array ini.
+    ============================================================ */
+    const products = [
+      /* ---- PERABOT RUMAH ---- */
+      {
+        name: "Rak Serbaguna Minimalis 5 Susun",
+        category: "Perabot Rumah",
+        rating: "4.8",
+        image: "https://down-id.img.susercontent.com/file/id-11134207-7r98u-lzxwghnm00jb2f",
+        affiliate: "https://shope.ee/2VnNKWEdlB",
+      },
+      {
+        name: "Kursi Lipat Ergonomis Premium",
+        category: "Perabot Rumah",
+        rating: "4.8",
+        image: "https://down-id.img.susercontent.com/file/id-11134207-7r990-lzxwmpv78ofu9d",
+        affiliate: "https://shope.ee/2VnNKWEdlB",
+      },
+      {
+        name: "Lampu LED Dekorasi Kamar",
+        category: "Perabot Rumah",
+        rating: "4.8",
+        image: "https://down-id.img.susercontent.com/file/sg-11134201-7rd4g-lx0sqb0v5b8d78",
+        affiliate: "https://shope.ee/2VnNKWEdlB",
+      },
+
+      /* ---- PAKAIAN ---- */
+      {
+        name: "jumsuit rayon ld 125cm celsna kulot setelan rayon full karet",
+        category: "Pakaian",
+        rating: "4.8",
+        image: "https://down-id.img.susercontent.com/file/id-11134207-82250-mk3yfe7z9pfp33",
+        affiliate: "https://s.shopee.co.id/AKXsG9UNfS",
+      },
+      {
+        name: "Dress Wanita Floral Korean Style",
+        category: "Pakaian",
+        rating: "4.9",
+        image: "https://down-id.img.susercontent.com/file/id-11134207-7rbg0-lzxwpn7wqrm8af",
+        affiliate: "https://shope.ee/2VnNKWEdlB",
+      },
+      {
+        name: "Kaos Polos Oversize Unisex",
+        category: "Pakaian",
+        rating: "4.7",
+        image: "https://down-id.img.susercontent.com/file/id-11134207-7r98y-lzxwq70vpzjqf0",
+        affiliate: "https://shope.ee/2VnNKWEdlB",
+      },
+
+      /* ---- BAYI & ANAK-ANAK ---- */
+      {
+        name: "Mainan Edukasi Puzzle Kayu",
+        category: "Bayi & Anak-anak",
+        rating: "4.9",
+        image: "https://down-id.img.susercontent.com/file/id-11134207-7qul1-lhqmui5vwdj3d2",
+        affiliate: "https://shope.ee/2VnNKWEdlB",
+      },
+      {
+        name: "Set Pakaian Bayi Newborn",
+        category: "Bayi & Anak-anak",
+        rating: "4.8",
+        image: "https://down-id.img.susercontent.com/file/id-11134207-7r98r-lzxwr9rfhkq1b5",
+        affiliate: "https://shope.ee/2VnNKWEdlB",
+      },
+      {
+        name: "Botol Minum Bayi Anti-Kolic",
+        category: "Bayi & Anak-anak",
+        rating: "4.7",
+        image: "https://down-id.img.susercontent.com/file/id-11134207-7r992-lzxwsj2mrmqx47",
+        affiliate: "https://shope.ee/2VnNKWEdlB",
+      },
+
+      /* ---- KECANTIKAN ---- */
+      {
+        name: "Serum Wajah Brightening Niacinamide",
+        category: "Kecantikan",
+        rating: "4.8",
+        image: "https://down-id.img.susercontent.com/file/id-11134207-7r98y-lzxwtd1mj3s3h6",
+        affiliate: "https://shope.ee/2VnNKWEdlB",
+      },
+      {
+        name: "Sunscreen SPF 50 PA++++ Ringan",
+        category: "Kecantikan",
+        rating: "4.9",
+        image: "https://down-id.img.susercontent.com/file/id-11134207-7r990-lzxwullm5qt2d3",
+        affiliate: "https://shope.ee/2VnNKWEdlB",
+      },
+      {
+        name: "Lip Balm Moisturizing Berry",
+        category: "Kecantikan",
+        rating: "4.7",
+        image: "https://down-id.img.susercontent.com/file/id-11134207-7r98u-lzxwv8h65rtg72",
+        affiliate: "https://shope.ee/2VnNKWEdlB",
+      }
+    ];
+
+    /* ============================================================
+       STATE
+    ============================================================ */
+    let activeCategory = "Semua"; // kategori aktif saat ini
+    let searchQuery    = "";       // query pencarian saat ini
+
+    /* ============================================================
+       UTILITAS – GENERATE BINTANG
+    ============================================================ */
+    function renderStars(rating) {
+      const r = parseFloat(rating);
+      const full  = Math.floor(r);
+      const half  = r - full >= 0.5 ? 1 : 0;
+      const empty = 5 - full - half;
+      return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
+    }
+
+    /* ============================================================
+       HITUNG PRODUK PER KATEGORI
+    ============================================================ */
+    function countByCategory(cat) {
+      return cat === "Semua"
+        ? products.length
+        : products.filter(p => p.category === cat).length;
+    }
+
+    /* ============================================================
+       RENDER FILTER BUTTONS
+    ============================================================ */
+    function renderFilters() {
+      const categories = ["Semua", ...new Set(products.map(p => p.category))];
+      const bar = document.getElementById("filter-bar");
+      bar.innerHTML = "";
+
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn" + (cat === activeCategory ? " active" : "");
+        btn.setAttribute("aria-pressed", cat === activeCategory);
+        btn.setAttribute("aria-label", `Filter ${cat}`);
+        btn.innerHTML = `${cat} <span class="filter-count">${countByCategory(cat)}</span>`;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderFilters();
+          renderProducts();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    /* ============================================================
+       RENDER PRODUCTS
+    ============================================================ */
+    function renderProducts() {
+      const grid   = document.getElementById("products-grid");
+      const empty  = document.getElementById("empty-state");
+      const info   = document.getElementById("results-info");
+
+      // Filter by category
+      let filtered = activeCategory === "Semua"
+        ? [...products]
+        : products.filter(p => p.category === activeCategory);
+
+      // Filter by search query
+      if (searchQuery.trim() !== "") {
+        const q = searchQuery.toLowerCase();
+        filtered = filtered.filter(p =>
+          p.name.toLowerCase().includes(q)        ||
+          p.category.toLowerCase().includes(q)    ||
+          p.description.toLowerCase().includes(q)
+        );
+      }
+
+      // Clear existing cards (preserve empty-state node)
+      Array.from(grid.querySelectorAll(".product-card")).forEach(c => c.remove());
+
+      // Info text
+      info.innerHTML = `Menampilkan <span>${filtered.length}</span> dari <span>${products.length}</span> produk`;
+
+      if (filtered.length === 0) {
+        empty.style.display = "block";
+        return;
+      }
+      empty.style.display = "none";
+
+      // Render cards with staggered animation
+      filtered.forEach((p, i) => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.style.animationDelay = `${i * 0.05}s`;
+        card.setAttribute("aria-label", p.name);
+
+        card.innerHTML = `
+          <div class="card-image-wrap">
+            <img
+              src="${p.image}"
+              alt="${p.name}"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/400x400/FFF0ED/EE4D2D?text=Produk'"
+            />
+            <span class="card-category-badge">${p.category}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-name">${p.name}</h3>
+            <div class="card-rating">
+              <span class="stars" aria-hidden="true">${renderStars(p.rating)}</span>
+              <span class="rating-value">${p.rating}</span>
+            </div>
+            <button
+              class="btn-buy"
+              onclick="window.open('${p.affiliate}', '_blank', 'noopener noreferrer')"
+              aria-label="Beli ${p.name} di Shopee"
+            >🛒 Beli Sekarang</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /* ============================================================
+       SEARCH HANDLER (real-time)
+    ============================================================ */
+    document.getElementById("search-input").addEventListener("input", function () {
+      searchQuery = this.value;
+      renderProducts();
+    });
+
+    /* ============================================================
+       NAVBAR SCROLL SHADOW
+    ============================================================ */
+    window.addEventListener("scroll", () => {
+      const navbar = document.getElementById("navbar");
+      navbar.classList.toggle("scrolled", window.scrollY > 10);
+
+      // Back to top visibility
+      const btn = document.getElementById("back-to-top");
+      btn.classList.toggle("visible", window.scrollY > 400);
+    }, { passive: true });
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    document.getElementById("back-to-top").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* ============================================================
+       INIT
+    ============================================================ */
+    document.getElementById("stat-total").textContent = products.length;
+    renderFilters();
+    renderProducts();
+  </script>
+
+</body>
+</html>
