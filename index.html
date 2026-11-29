@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="apple-touch-icon" href="logo.png"
   <!-- ============================================================
        META & SEO
   ============================================================ -->
@@ -502,6 +500,24 @@
     #type-bar .filter-btn { padding: 6px 14px; font-size: .78rem; }
     .card-type  { font-size: .72rem; color: var(--text-muted); margin-bottom: 4px; }
     .card-price { font-weight: 700; color: var(--shopee-orange); margin: 2px 0 8px; }
+
+    /* ulasan website */
+    #site-reviews { max-width: 900px; margin: 40px auto 20px; padding: 0 5vw; }
+    #site-reviews h2 { font-size: 1.3rem; margin-bottom: 4px; }
+    #sr-summary { color: var(--text-muted); margin-bottom: 16px; }
+    .sr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .rv-form, .rv-list { background: #fff; border: 1px solid #EAEAEA; border-radius: 14px; padding: 16px; }
+    .rv-list { max-height: 360px; overflow-y: auto; }
+    .rv-item { padding: 10px 0; border-bottom: 1px solid #EEE; font-size: .85rem; }
+    .rv-item:last-child { border-bottom: 0; }
+    .rv-item b { margin-right: 6px; } .rv-item .s { color: #FFB400; }
+    .rv-item small { color: var(--text-muted); display: block; }
+    .rv-form h3 { font-size: .95rem; margin-bottom: 6px; }
+    .rv-form input, .rv-form textarea { width: 100%; padding: 9px 12px; margin-top: 8px; border: 1.5px solid #EAEAEA; border-radius: 10px; font: inherit; }
+    .rv-stars button { border: 0; background: none; font-size: 1.8rem; color: #FFB400; cursor: pointer; padding: 0 2px; }
+    .rv-hp { position: absolute; left: -9999px; }
+    #sr-msg { margin-top: 8px; font-size: .82rem; }
+    @media (max-width: 700px) { .sr-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -575,6 +591,23 @@
   <!-- ============================================================
        FOOTER
   ============================================================ -->
+  <section id="site-reviews" aria-label="Ulasan pengunjung">
+    <h2>💬 Ulasan Pengunjung</h2>
+    <div id="sr-summary">Memuat…</div>
+    <div class="sr-grid">
+      <form class="rv-form" id="sr-form">
+        <h3>Beri rating &amp; komentar untuk website ini</h3>
+        <div class="rv-stars" id="sr-stars"></div>
+        <input name="name" maxlength="50" placeholder="Nama Anda" required />
+        <textarea name="comment" maxlength="500" rows="3" placeholder="Komentar Anda (opsional)"></textarea>
+        <input name="website" class="rv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn-buy" style="margin-top:10px">Kirim</button>
+        <div id="sr-msg" role="status"></div>
+      </form>
+      <div class="rv-list" id="sr-list"></div>
+    </div>
+  </section>
+
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
@@ -831,6 +864,52 @@
     /* ============================================================
        INIT
     ============================================================ */
+    /* ============================================================
+       ULASAN & RATING WEBSITE (dari semua pengunjung)
+    ============================================================ */
+    async function initSiteReviews() {
+      const stars = document.getElementById("sr-stars"), msg = t => { document.getElementById("sr-msg").textContent = t; };
+      const txt = n => "★".repeat(n) + "☆".repeat(5 - n);
+      let pick = 0;
+      stars.innerHTML = [1,2,3,4,5].map(n => `<button type="button" data-v="${n}" aria-label="${n} bintang">☆</button>`).join("");
+      stars.onclick = e => {
+        const b = e.target.closest("button"); if (!b) return;
+        pick = Number(b.dataset.v);
+        stars.querySelectorAll("button").forEach((x, i) => x.textContent = i < pick ? "★" : "☆");
+      };
+
+      async function load() {
+        const [st, ls] = await Promise.all([
+          db.from("site_review_stats").select("review_count, avg_rating").maybeSingle(),
+          db.from("site_reviews").select("name, rating, comment, created_at").order("created_at", { ascending: false }).limit(30),
+        ]);
+        const sum = document.getElementById("sr-summary"), box = document.getElementById("sr-list");
+        if (ls.error) { sum.textContent = ""; box.textContent = "Ulasan belum bisa dimuat."; return; }
+        const n = st.data?.review_count || 0;
+        sum.textContent = n ? `${Number(st.data.avg_rating).toFixed(1)} ★ dari ${n} ulasan` : "Belum ada ulasan.";
+        box.innerHTML = ls.data.length ? ls.data.map(r => `
+          <div class="rv-item"><b>${esc(r.name)}</b><span class="s">${txt(r.rating)}</span>
+            <small>${new Date(r.created_at).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}</small>
+            ${r.comment ? `<div>${esc(r.comment)}</div>` : ""}</div>`).join("") : "Jadilah yang pertama memberi ulasan!";
+      }
+
+      document.getElementById("sr-form").onsubmit = async e => {
+        e.preventDefault();
+        const f = e.target;
+        if (f.website.value) return msg("Terima kasih!");            // jebakan bot
+        if (!pick) return msg("Pilih jumlah bintang dulu ya.");
+        try { if (localStorage.getItem("sr_done")) return msg("Anda sudah memberi ulasan. Terima kasih!"); } catch (_) {}
+        msg("Mengirim…");
+        const { error } = await db.from("site_reviews").insert({ name: f.name.value.trim(), rating: pick, comment: f.comment.value.trim() });
+        if (error) return msg("Gagal mengirim. Coba lagi nanti.");
+        try { localStorage.setItem("sr_done", "1"); } catch (_) {}
+        f.reset(); pick = 0; stars.querySelectorAll("button").forEach(x => x.textContent = "☆");
+        msg("Terima kasih, ulasan Anda sudah tampil! 🎉");
+        load();
+      };
+      load();
+    }
+
     async function init() {
       const info = document.getElementById("results-info");
       info.textContent = "Memuat produk…";
@@ -846,6 +925,7 @@
         document.getElementById("retry-load").addEventListener("click", e => {
           e.preventDefault();
           init();
+    initSiteReviews();
         });
       }
     }
