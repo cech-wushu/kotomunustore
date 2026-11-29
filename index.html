@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="apple-touch-icon" href="logo.png">
   <!-- ============================================================
        META & SEO
   ============================================================ -->
@@ -640,6 +638,7 @@
     const SUPABASE_URL      = "https://pichjhizfecorogrojjt.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBpY2hqaGl6ZmVjb3JvZ3Jvamp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQzNTMsImV4cCI6MjExMTM2MDM1M30.h6Z1R1Jn4RLy3xOJZbSR0901x0_1bRpmSRxL_X1G3p8";
 
+
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     /* ============================================================
@@ -886,7 +885,7 @@
           db.from("site_reviews").select("name, rating, comment, created_at").order("created_at", { ascending: false }).limit(30),
         ]);
         const sum = document.getElementById("sr-summary"), box = document.getElementById("sr-list");
-        if (ls.error) { sum.textContent = ""; box.textContent = "Ulasan belum bisa dimuat."; return; }
+        if (ls.error) { console.error("Ulasan gagal dimuat:", ls.error); sum.textContent = ""; box.textContent = "Ulasan belum bisa dimuat."; return; }
         const n = st.data?.review_count || 0;
         sum.textContent = n ? `${Number(st.data.avg_rating).toFixed(1)} ★ dari ${n} ulasan` : "Belum ada ulasan.";
         box.innerHTML = ls.data.length ? ls.data.map(r => `
@@ -903,7 +902,7 @@
         try { if (localStorage.getItem("sr_done")) return msg("Anda sudah memberi ulasan. Terima kasih!"); } catch (_) {}
         msg("Mengirim…");
         const { error } = await db.from("site_reviews").insert({ name: f.name.value.trim(), rating: pick, comment: f.comment.value.trim() });
-        if (error) return msg("Gagal mengirim. Coba lagi nanti.");
+        if (error) { console.error("Ulasan gagal dikirim:", error); return msg("Gagal mengirim. Coba lagi nanti."); }
         try { localStorage.setItem("sr_done", "1"); } catch (_) {}
         f.reset(); pick = 0; stars.querySelectorAll("button").forEach(x => x.textContent = "☆");
         msg("Terima kasih, ulasan Anda sudah tampil! 🎉");
@@ -927,12 +926,12 @@
         document.getElementById("retry-load").addEventListener("click", e => {
           e.preventDefault();
           init();
-    initSiteReviews();
         });
       }
     }
 
     init();
+    initSiteReviews();
   </script>
 
 </body>
