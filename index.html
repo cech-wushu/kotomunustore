@@ -493,6 +493,13 @@
       .filter-btn { padding: 8px 14px; font-size: .78rem; }
       #back-to-top { bottom: 18px; right: 18px; }
     }
+
+    /* jenis produk, harga */
+    #type-bar { padding: 12px 5vw 0; display: flex; gap: 8px; flex-wrap: wrap; }
+    #type-bar:empty { display: none; }
+    #type-bar .filter-btn { padding: 6px 14px; font-size: .78rem; }
+    .card-type  { font-size: .72rem; color: var(--text-muted); margin-bottom: 4px; }
+    .card-price { font-weight: 700; color: var(--shopee-orange); margin: 2px 0 8px; }
   </style>
 </head>
 <body>
@@ -502,8 +509,8 @@
   ============================================================ -->
   <nav id="navbar" role="navigation" aria-label="Navigasi Utama">
     <div class="nav-brand">
-      <div class="logo-icon" aria-hidden="true">🛍</div>
-      <h1>Koleksi Kotomunu Store</h1>
+      <div class="logo-icon" id="brand-icon" aria-hidden="true">🛍</div>
+      <h1 id="brand-name">Koleksi Kotomunu Store</h1>
     </div>
 
     <div class="nav-search">
@@ -527,13 +534,13 @@
        HERO
   ============================================================ -->
   <header id="hero" role="banner">
-    <h2>Temukan Produk Pilihan Terbaik</h2>
-    <p>Koleksi affiliate Shopee dengan kualitas terjamin</p>
+    <h2 id="hero-title">Temukan Produk Pilihan Terbaik</h2>
+    <p id="hero-sub">Koleksi affiliate Shopee dengan kualitas terjamin</p>
 
     <div class="hero-stats">
       <div class="stat-badge">🛒 <span id="stat-total">0</span> Produk</div>
-      <div class="stat-badge">📦 4 Kategori</div>
-      <div class="stat-badge">⭐ Rating Tinggi</div>
+      <div class="stat-badge">📦 <span id="stat-cats">0</span> Kategori</div>
+      <div class="stat-badge" id="stat-badge3">⭐ Rating Tinggi</div>
     </div>
   </header>
 
@@ -541,6 +548,7 @@
        FILTER BAR
   ============================================================ -->
   <section id="filter-bar" aria-label="Filter Kategori"></section>
+  <section id="type-bar" aria-label="Filter Jenis Produk"></section>
 
   <!-- ============================================================
        RESULTS INFO
@@ -568,16 +576,16 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <h3>🛍 Koleksi Kotomunu Store</h3>
-        <span>Produk pilihan terbaik untuk Anda</span>
+        <h3 id="foot-brand">🛍 Koleksi Kotomunu Store</h3>
+        <span id="foot-tag">Produk pilihan terbaik untuk Anda</span>
       </div>
       <div class="disclaimer" role="note">
         ⚠️ <strong style="color:#fff;">Disclaimer:</strong>
-        Sebagian link pada website ini merupakan link affiliate.
-        Kami akan berikan yang terbaik dan beberapa rekomendasi barang kebutuhan bagi Anda.
+        <span id="foot-disc">Sebagian link pada website ini merupakan link affiliate.
+        Kami akan berikan yang terbaik dan beberapa rekomendasi barang kebutuhan bagi Anda.</span>
       </div>
     </div>
-    <div class="footer-copy">
+    <div class="footer-copy" id="foot-copy">
       © 2026 Koleksi Kotomunu Store. Semua hak dilindungi.
     </div>
   </footer>
@@ -585,15 +593,15 @@
   <!-- ============================================================
        JAVASCRIPT
   ============================================================ -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
   <script>
     /* ============================================================
        KONFIGURASI SUPABASE
        Isi dua nilai ini dari: Supabase Dashboard > Project Settings > API
        (pakai "Project URL" dan key "anon / publishable", BUKAN service_role)
     ============================================================ */
-    const SUPABASE_URL      = "https://XXXXXXXXXXXX.supabase.co";
-    const SUPABASE_ANON_KEY = "ISI_DENGAN_ANON_PUBLIC_KEY";
+    const SUPABASE_URL      = "https://pichjhizfecorogrojjt.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBpY2hqaGl6ZmVjb3JvZ3Jvamp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQzNTMsImV4cCI6MjExMTM2MDM1M30.h6Z1R1Jn4RLy3xOJZbSR0901x0_1bRpmSRxL_X1G3p8";
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -603,31 +611,49 @@
     ============================================================ */
     let products = [];
 
+    let catOrder = [];
+
     async function loadProducts() {
-      const { data, error } = await db
-        .from("products")
-        .select("name, category, rating, image_url, affiliate_url, description")
-        .eq("is_active", true)
-        .order("sort_order", { ascending: true })
-        .order("id",         { ascending: true });
+      const [pr, ca, st] = await Promise.all([
+        db.from("products")
+          .select("name, rating, price, image_url, affiliate_url, description, categories(name), product_types(name)")
+          .eq("is_active", true)
+          .order("sort_order", { ascending: true }).order("id", { ascending: true }),
+        db.from("categories").select("name").order("sort_order").order("id"),
+        db.from("site_settings").select("key, value"),
+      ]);
+      if (pr.error) throw pr.error;
+      if (!ca.error) catOrder = ca.data.map(c => c.name);
+      if (!st.error) applySettings(Object.fromEntries(st.data.map(r => [r.key, r.value])));
 
-      if (error) throw error;
-
-      // samakan nama field dengan yang dipakai fungsi render
-      return data.map(p => ({
+      return pr.data.map(p => ({
         name:        p.name,
-        category:    p.category,
-        rating:      String(p.rating),
+        category:    p.categories?.name || "Lainnya",
+        type:        p.product_types?.name || "",
+        rating:      String(p.rating ?? 0),
+        price:       p.price,
         image:       p.image_url || "",
         affiliate:   p.affiliate_url,
         description: p.description || "",
       }));
     }
 
+    /* teks situs yang bisa diubah admin */
+    function applySettings(s) {
+      const set = (id, v) => { if (v) document.getElementById(id).textContent = v; };
+      set("brand-icon", s.logo_icon);   set("brand-name", s.site_name);
+      set("hero-title", s.hero_title);  set("hero-sub", s.hero_subtitle);
+      set("stat-badge3", s.badge_3);    set("foot-tag", s.footer_tagline);
+      set("foot-disc", s.disclaimer);   set("foot-copy", s.copyright);
+      if (s.site_name) document.getElementById("foot-brand").textContent = (s.logo_icon || "🛍") + " " + s.site_name;
+      if (s.page_title) document.title = s.page_title;
+    }
+
     /* ============================================================
        STATE
     ============================================================ */
     let activeCategory = "Semua"; // kategori aktif saat ini
+    let activeType     = "Semua"; // jenis aktif saat ini
     let searchQuery    = "";       // query pencarian saat ini
 
     /* ============================================================
@@ -663,7 +689,8 @@
        RENDER FILTER BUTTONS
     ============================================================ */
     function renderFilters() {
-      const categories = ["Semua", ...new Set(products.map(p => p.category))];
+      const present = [...new Set(products.map(p => p.category))];
+      const categories = ["Semua", ...catOrder.filter(c => present.includes(c)), ...present.filter(c => !catOrder.includes(c))];
       const bar = document.getElementById("filter-bar");
       bar.innerHTML = "";
 
@@ -671,14 +698,28 @@
         const btn = document.createElement("button");
         btn.className = "filter-btn" + (cat === activeCategory ? " active" : "");
         btn.setAttribute("aria-pressed", cat === activeCategory);
-        btn.setAttribute("aria-label", `Filter ${cat}`);
-        btn.innerHTML = `${cat} <span class="filter-count">${countByCategory(cat)}</span>`;
+        btn.innerHTML = `${esc(cat)} <span class="filter-count">${countByCategory(cat)}</span>`;
         btn.addEventListener("click", () => {
           activeCategory = cat;
+          activeType = "Semua";
           renderFilters();
           renderProducts();
         });
         bar.appendChild(btn);
+      });
+
+      // baris jenis produk (muncul setelah kategori dipilih)
+      const tbar = document.getElementById("type-bar");
+      tbar.innerHTML = "";
+      if (activeCategory === "Semua") return;
+      const types = [...new Set(products.filter(p => p.category === activeCategory && p.type).map(p => p.type))];
+      if (!types.length) return;
+      ["Semua", ...types].forEach(t => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn" + (t === activeType ? " active" : "");
+        btn.textContent = t === "Semua" ? "Semua jenis" : t;
+        btn.addEventListener("click", () => { activeType = t; renderFilters(); renderProducts(); });
+        tbar.appendChild(btn);
       });
     }
 
@@ -694,6 +735,7 @@
       let filtered = activeCategory === "Semua"
         ? [...products]
         : products.filter(p => p.category === activeCategory);
+      if (activeType !== "Semua") filtered = filtered.filter(p => p.type === activeType);
 
       // Filter by search query
       if (searchQuery.trim() !== "") {
@@ -701,7 +743,8 @@
         filtered = filtered.filter(p =>
           p.name.toLowerCase().includes(q)        ||
           p.category.toLowerCase().includes(q)    ||
-          p.description.toLowerCase().includes(q)
+          p.description.toLowerCase().includes(q) ||
+          p.type.toLowerCase().includes(q)
         );
       }
 
@@ -736,10 +779,12 @@
           </div>
           <div class="card-body">
             <h3 class="card-name">${esc(p.name)}</h3>
-            <div class="card-rating">
+            ${p.type ? `<div class="card-type">${esc(p.type)}</div>` : ""}
+            ${Number(p.rating) > 0 ? `<div class="card-rating">
               <span class="stars" aria-hidden="true">${renderStars(p.rating)}</span>
               <span class="rating-value">${esc(p.rating)}</span>
-            </div>
+            </div>` : ""}
+            ${p.price ? `<div class="card-price">Rp ${Number(p.price).toLocaleString("id-ID")}</div>` : ""}
             <button
               class="btn-buy"
               data-url="${esc(p.affiliate)}"
@@ -790,6 +835,7 @@
       try {
         products = await loadProducts();
         document.getElementById("stat-total").textContent = products.length;
+        document.getElementById("stat-cats").textContent = new Set(products.map(p => p.category)).size;
         renderFilters();
         renderProducts();
       } catch (err) {
