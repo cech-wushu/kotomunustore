@@ -67,9 +67,10 @@
     <nav>
       <button class="btn on" data-tab="prod">Produk</button>
       <button class="btn" data-tab="cat">Kategori &amp; Jenis</button>
+      <button class="btn" data-tab="rev">Ulasan</button>
       <button class="btn" data-tab="set">Pengaturan Situs</button>
     </nav>
-    <a class="btn" href="index.html" target="_blank">Lihat situs</a>
+    <a class="btn" href="../" target="_blank">Lihat situs</a>
     <button class="btn" id="pw">Ganti password</button>
     <button class="btn" id="out">Keluar</button>
   </header>
@@ -92,7 +93,7 @@ const SET_FIELDS = [
   ["hero_title","Judul utama"],["hero_subtitle","Sub judul"],["badge_3","Label badge ke-3"],
   ["footer_tagline","Slogan footer"],["disclaimer","Disclaimer footer","area"],["copyright","Teks hak cipta"]
 ];
-let S = {cats:[],types:[],prods:[],set:{}}, tab = "prod", q = "", fc = "";
+let S = {cats:[],types:[],prods:[],set:{},rev:[]}, tab = "prod", q = "", fc = "";
 
 function toast(m, err){ const t=$("#toast"); t.textContent=m; t.className=err?"err show":"show"; clearTimeout(t._t); t._t=setTimeout(()=>t.className="",3500); }
 async function run(p){ const r = await p; if (r.error) { toast(r.error.message, 1); return null; } return r.data ?? true; }
@@ -133,14 +134,16 @@ async function loadAll(){
     db.from("categories").select("*").order("sort_order").order("id"),
     db.from("product_types").select("*").order("sort_order").order("id"),
     db.from("products").select("*").order("sort_order").order("id"),
-    db.from("site_settings").select("*")
+    db.from("site_settings").select("*"),
+    db.from("site_reviews").select("*").order("created_at", { ascending:false }).limit(300)
   ]);
-  for (const x of r) if (x.error) return toast(x.error.message, 1);
+  for (const x of r.slice(0, 4)) if (x.error) return toast(x.error.message, 1);
   S.cats = r[0].data; S.types = r[1].data; S.prods = r[2].data;
   S.set = Object.fromEntries(r[3].data.map(x => [x.key, x.value]));
+  S.rev = r[4].error ? [] : r[4].data;
   render();
 }
-function render(){ ({prod:viewProd, cat:viewCat, set:viewSet})[tab](); }
+function render(){ ({prod:viewProd, cat:viewCat, rev:viewRev, set:viewSet})[tab](); }
 
 /* ---------- PRODUK ---------- */
 function viewProd(){
@@ -264,6 +267,25 @@ document.addEventListener("click", async e => {
   if (act === "savetype") ok = await run(db.from("product_types").update({ name, sort_order:sort }).eq("id", id));
   if (act === "deltype") { if (!confirm("Hapus jenis ini? Produknya tetap ada, hanya jenisnya dikosongkan.")) return; ok = await run(db.from("product_types").delete().eq("id", id)); }
   if (ok) { toast("Tersimpan."); loadAll(); }
+});
+
+/* ---------- ULASAN PENGUNJUNG ---------- */
+function viewRev(){
+  $("#view").innerHTML = `<p class="hint" style="margin:0 0 10px">Ulasan website dari pengunjung (terbaru). Hilangkan centang untuk menyembunyikan ulasan dari website.</p><div class="wrap"><table>
+    <tr><th>Pengunjung</th><th>Rating</th><th>Komentar</th><th>Tanggal</th><th>Tampil</th><th></th></tr>` +
+    (S.rev.map(r => `<tr><td>${esc(r.name)}</td><td style="color:#FFB400;white-space:nowrap">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</td>
+      <td>${esc(r.comment) || "-"}</td><td style="white-space:nowrap">${new Date(r.created_at).toLocaleDateString("id-ID")}</td>
+      <td><input type="checkbox" data-r="vis" data-id="${r.id}" ${r.is_visible ? "checked" : ""} style="width:auto" /></td>
+      <td><button class="btn s d" data-r="del" data-id="${r.id}">Hapus</button></td></tr>`).join("") ||
+      `<tr><td colspan="6" style="text-align:center;color:var(--mu);padding:30px">Belum ada ulasan.</td></tr>`) + `</table></div>`;
+}
+document.addEventListener("change", async e => {
+  const b = e.target.closest('[data-r="vis"]'); if (!b) return;
+  if (await run(db.from("site_reviews").update({ is_visible:b.checked }).eq("id", b.dataset.id))) toast(b.checked ? "Ulasan ditampilkan." : "Ulasan disembunyikan.");
+});
+document.addEventListener("click", async e => {
+  const b = e.target.closest('[data-r="del"]'); if (!b || !confirm("Hapus ulasan ini?")) return;
+  if (await run(db.from("site_reviews").delete().eq("id", b.dataset.id))) { toast("Ulasan dihapus."); loadAll(); }
 });
 
 /* ---------- PENGATURAN SITUS ---------- */
