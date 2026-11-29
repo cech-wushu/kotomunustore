@@ -585,284 +585,59 @@
   <!-- ============================================================
        JAVASCRIPT
   ============================================================ -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script>
     /* ============================================================
-       DATA PRODUK
-       Tambahkan produk baru cukup dengan menambahkan objek baru
-       ke dalam array ini.
+       KONFIGURASI SUPABASE
+       Isi dua nilai ini dari: Supabase Dashboard > Project Settings > API
+       (pakai "Project URL" dan key "anon / publishable", BUKAN service_role)
     ============================================================ */
-    const products = [
-      /* ---- PERABOT RUMAH ---- */
-      {
-        name: "Blender Philips Kaca 2 liter",
-        category: "Perabot Rumah",
-        rating: "4.9",
-        image: "https://down-id.img.susercontent.com/file/sg-11134201-823p6-mot58d3k9e6k61",
-        affiliate: "https://s.shopee.co.id/110A5PARxq",
-      },
-      {
-        name: "Kintakun Lite Bedcover Set 180x200",
-        category: "Perabot Rumah",
-        rating: "4.9",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-822wg-moi33813eej35e",
-        affiliate: "https://s.shopee.co.id/3g0vGXplqY",
-      },
-      {
-        name: "PHILIPS 998000Pa Vacum Cleaner",
-        category: "Perabot Rumah",
-        rating: "3.8",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-822wn-moj6l4d3sjcxd7",
-        affiliate: "https://s.shopee.co.id/17ctuEZcJ",
-      },
-      {
-        name: "Cubbie Rak Kosmetik Serbaguna 4 Susun",
-        category: "Perabot Rumah",
-        rating: "4.9",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-822wp-mnl5pgo84p38bb",
-        affiliate: "https://s.shopee.co.id/AUrFPNexNu",
-      },
-      {
-        name: "AC Portable  AC mini portabel pemanas dan pendingin",
-        category: "Perabot Rumah",
-        rating: "4.4",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7r98y-lwpc8icfm4pn27",
-        affiliate: "https://s.shopee.co.id/AUrKsnlPpT",
-      },
-      {
-        name: "Sofa Tiup Sofa Santai Bean Bag Portable",
-        category: "Perabot Rumah",
-        rating: "4.8",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-822wh-mno5ojuavbwo51",
-        affiliate: "https://s.shopee.co.id/902X62r7sI",
-      },
-      {
-        name: "APEN Sealer Mini Hand Heat",
-        category: "Perabot Rumah",
-        rating: "4.5",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7rasb-m0vcq2fjqg72d5",
-        affiliate: "https://s.shopee.co.id/9ALxILqUXL",
-      },
-      {
-        name: "SEPEDA LIPAT 16 20 INCH ODESSY RITZ REM CAKRAM",
-        category: "Perabot Rumah",
-        rating: "4.7",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7r98o-lkumu0qjfbib19",
-        affiliate: "https://s.shopee.co.id/809zuCuvu8",
-      },
-      {
-        name: "Alsolo Tikar Karpet ruang Tamu Uk 210 x 160cm/Karpet Lantai Ruang Tamu",
-        category: "Perabot Rumah",
-        rating: "4.8",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7rbke-m6q8vbc0qiykfc",
-        affiliate: "https://s.shopee.co.id/110FZLLa71",
-      },
-      {
-        
-        name: "LOKAL Karpet Lantai 100x150CM Permadani Eropa PREMIUM",
-        category: "Perabot Rumah",
-        rating: "4.8",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-822wl-monid1z33dvz0c",
-        affiliate: "https://s.shopee.co.id/BR8ZoOkns",
-      },
-      {
-        
-        name: "E-TIFE Meja Belajar Set Kursi/Meja Komputer",
-        category: "Perabot Rumah",
-        rating: "4.7",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-8224o-mi2obnyyvtae2c@resize_w450_nl",
-        affiliate: "https://s.shopee.co.id/17iNVPO8r",
-      },
+    const SUPABASE_URL      = "https://XXXXXXXXXXXX.supabase.co";
+    const SUPABASE_ANON_KEY = "ISI_DENGAN_ANON_PUBLIC_KEY";
 
-      /* ---- PAKAIAN ---- */
-      {
-        name: "jumsuit rayon ld 125cm celsna kulot setelan rayon full karet",
-        category: "Pakaian",
-        rating: "4.8",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-82250-mk3yfe7z9pfp33",
-        affiliate: "https://s.shopee.co.id/AKXsG9UNfS",
-      },
-      {
-        name: "COUPLE KAOS KERAH PRIA DAN BLOUSE WANITA",
-        category: "Pakaian",
-        rating: "4.7",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7ras9-m0dy4v3g757k06",
-        affiliate: "https://s.shopee.co.id/9fIDtGoaWM",
-      },
-      {
-        name: "Set Couple Kebaya EMA Series Modern",
-        category: "Pakaian",
-        rating: "4.8",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7ra0t-mdl9jrglcugfbb",
-        affiliate: "https://s.shopee.co.id/9pbe5ZnxBP",
-      },
-      {
-        name: "JAKET JEANS PRIA / JAKET JEANS DENIM",
-        category: "Pakaian",
-        rating: "4.7",
-        image: "https://down-id.img.susercontent.com/file/ba53038813462620c28c55bf9b90ec68",
-        affiliate: "https://s.shopee.co.id/8fPghQsOYC",
-      },
-      {
-        name: "Kemeja Jeans Couple Lengan Panjang",
-        category: "Pakaian",
-        rating: "4.8",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7ras9-m1ptwvkfm81n38",
-        affiliate: "https://s.shopee.co.id/8pj6tjrlDF",
-      },
-      {
-        name: "DONKEY CLOTH- UNISEX Celana Chino Panjang Reguler Standar Premium",
-        category: "Pakaian",
-        rating: "4.8",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-82251-mg2gxd8v4npne7",
-        affiliate: "https://s.shopee.co.id/2LVd9nGVP9",
-      },
-      {
-        name: "Baby Terry 70 Ribu Dapat 4 Celana Pendek Sport Zipper Fleece",
-        category: "Pakaian",
-        rating: "4.7",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7r98s-lmfiutdbiwav78",
-        affiliate: "https://s.shopee.co.id/1VwWAGJg60",
-      },
-      {
-        
-        name: "Celana Panjang Loose Pants Wanita Oversized Fleece",
-        category: "Pakaian",
-        rating: "4.7",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-81ztq-me28iq5nlekmfa",
-        affiliate: "https://s.shopee.co.id/1Ld5xxKJQz",
-      },
-      {
-        name: "Tamp-X Polo Shirt Pria Kaos Distro Kerah Casual",
-        category: "Pakaian",
-        rating: "4.7",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-822wl-mm793x014zyb91",
-        affiliate: "https://s.shopee.co.id/1qZMYsIPQ6",
-      },
-      {
-        name: "Baju Kemeja Pria Kekinian DIstro Terlaris Lengan Panjang",
-        category: "Pakaian",
-        rating: "4.5",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7rash-m1dja185bhozab",
-        affiliate: "https://s.shopee.co.id/1gFwMZJ2l5",
-      },
-      {
-        
-        name: "BUY 1 GET 3 PCS (PROMO COD) Kaos Kerah Polo",
-        category: "Pakaian",
-        rating: "4.8",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7rask-m4lmrr0blz5m01",
-        affiliate: "https://s.shopee.co.id/qgpN2MDRw",
-      },
-      {
-        name: "GAURY LINEN TOP TANK TOP BLOUSE ATASAN WANITA KOREA STYLE",
-        category: "Pakaian",
-        rating: "4.9",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7ra0o-mbnjyrdwbspg4a",
-        affiliate: "https://s.shopee.co.id/gNPAjMqmv",
-      },
-      {
-        name: "Baju Tidur Wanita Dress Lingerie Sexi Daster Happy Bahan Satin",
-        category: "Pakaian",
-        rating: "4.7",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7rash-m5hlf5ism7e077",
-        affiliate: "https://s.shopee.co.id/1BJfleKwm2",
-      },
-      {
-        
-        name: "Simpanse Baju Menyusui Basic T-shirt Lengan Panjang",
-        category: "Pakaian",
-        rating: "4.9",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-81ztj-mep5d4io5hjac4",
-        affiliate: "https://s.shopee.co.id/9UyngxpDrJ",
-      },
-      {
-        name: "Piyama Set Baju Tidur BS-5002 Setelan Baju",
-        category: "Pakaian",
-        rating: "4.6",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7r98p-lm4ehjo879d094",
-        affiliate: "https://s.shopee.co.id/9KfNUeprCG",
-      },
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-      /* ---- BAYI & ANAK-ANAK ---- */
-      {
-        name: "Magic Stroller Bayi Murah Stroller Anak",
-        category: "Bayi & Anak-anak",
-        rating: "4.8",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-82251-miifptx179c1d1",
-        affiliate: "https://s.shopee.co.id/8ATQ6VuIZB",
-      },
-      {
-        name: "SNI SPEEDS Matras Bayi 180x200 cm",
-        category: "Bayi & Anak-anak",
-        rating: "4.9",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7r98u-luun0qm17y1zd2",
-        affiliate: "https://s.shopee.co.id/8KmqIotfEE",
-      },
-      {
-        name: "BRAVEKIDS FASHION SETELAN ANAK LAKI LAKI RUGBY",
-        category: "Bayi & Anak-anak",
-        rating: "4.8",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-822ws-mozgeo2hpblt8d",
-        affiliate: "https://s.shopee.co.id/8V6GV7t1tH",
-      },
-      {
-        name: "Little Palmerhaus - Handuk Bayi & Anak Little Terry",
-        category: "Bayi & Anak-anak",
-        rating: "4.9",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-822wn-mot0s1l3diwx2a",
-        affiliate: "https://s.shopee.co.id/2BCCxUH8k4",
-      },
-      {
-        name: "Peralatan makan anak 6pcs Peralatan makan bayi",
-        category: "Bayi & Anak-anak",
-        rating: "4.8",
-        image: "https://down-id.img.susercontent.com/file/sg-11134201-7rdvs-lxhos30gjc2xe4@resize_w450_nl",
-        affiliate: "https://s.shopee.co.id/20smlBHm53",
-      },
+    /* ============================================================
+       DATA PRODUK (diambil dari tabel "products" di Supabase)
+       Tambah / ubah produk lewat Supabase > Table Editor.
+    ============================================================ */
+    let products = [];
 
-      /* ---- KECANTIKAN ---- */
-      {
-        name: "Philips | Hair Dryer EssentialCare",
-        category: "Kecantikan",
-        rating: "4.9",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7r98t-lob0p59se51kcb",
-        affiliate: "https://s.shopee.co.id/1BJaI9fFx5",
-      },
-      {
-        name: "Dr.Spock Facial Sonic Cleansing Device | Pembersih Wajah | Pembersih Wajah Elektrik",
-        category: "Kecantikan",
-        rating: "4.9",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-822wj-mo3q6zwe1eyo3c@resize_w450_nl",
-        affiliate: "https://s.shopee.co.id/2Vp3M6Fs4A",
-      },
-      {
-        name: "Deorex Body Odorizer Nonfragrance",
-        category: "Kecantikan",
-        rating: "4.9",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-822wg-mntt5jgkcb9gca",
-        affiliate: "https://s.shopee.co.id/4LGiSvUo0U",
-      },
-      {
-        name: "Glad2Glow Pomegranate Niacinamide Brightening Moisturizer",
-        category: "Kecantikan",
-        rating: "4.7",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-7ra0s-mclhtkf3pcew52",
-        affiliate: "https://s.shopee.co.id/30lKsfnSS0",
-      },
-      {
-        name: "WARDAH UV Shield Aqua Fresh Essence",
-        category: "Kecantikan",
-        rating: "4.9",
-        image: "https://down-id.img.susercontent.com/file/id-11134207-8224w-mj25f88rhrerb8",
-        affiliate: "https://s.shopee.co.id/4qCz4aY6fs",
-      }
-    ];
+    async function loadProducts() {
+      const { data, error } = await db
+        .from("products")
+        .select("name, category, rating, image_url, affiliate_url, description")
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true })
+        .order("id",         { ascending: true });
+
+      if (error) throw error;
+
+      // samakan nama field dengan yang dipakai fungsi render
+      return data.map(p => ({
+        name:        p.name,
+        category:    p.category,
+        rating:      String(p.rating),
+        image:       p.image_url || "",
+        affiliate:   p.affiliate_url,
+        description: p.description || "",
+      }));
+    }
 
     /* ============================================================
        STATE
     ============================================================ */
     let activeCategory = "Semua"; // kategori aktif saat ini
     let searchQuery    = "";       // query pencarian saat ini
+
+    /* ============================================================
+       UTILITAS – ESCAPE HTML (aman untuk data dari database)
+    ============================================================ */
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
 
     /* ============================================================
        UTILITAS – GENERATE BINTANG
@@ -952,26 +727,29 @@
         card.innerHTML = `
           <div class="card-image-wrap">
             <img
-              src="${p.image}"
-              alt="${p.name}"
+              src="${esc(p.image)}"
+              alt="${esc(p.name)}"
               loading="lazy"
-              onerror="this.src='https://placehold.co/400x400/FFF0ED/EE4D2D?text=Produk'"
+              onerror="this.onerror=null;this.src='https://placehold.co/400x400/FFF0ED/EE4D2D?text=Produk'"
             />
-            <span class="card-category-badge">${p.category}</span>
+            <span class="card-category-badge">${esc(p.category)}</span>
           </div>
           <div class="card-body">
-            <h3 class="card-name">${p.name}</h3>
+            <h3 class="card-name">${esc(p.name)}</h3>
             <div class="card-rating">
               <span class="stars" aria-hidden="true">${renderStars(p.rating)}</span>
-              <span class="rating-value">${p.rating}</span>
+              <span class="rating-value">${esc(p.rating)}</span>
             </div>
             <button
               class="btn-buy"
-              onclick="window.open('${p.affiliate}', '_blank', 'noopener noreferrer')"
-              aria-label="Beli ${p.name} di Shopee"
+              data-url="${esc(p.affiliate)}"
+              aria-label="Beli ${esc(p.name)} di Shopee"
             >🛒 Beli Sekarang</button>
           </div>
         `;
+        card.querySelector(".btn-buy").addEventListener("click", e => {
+          window.open(e.currentTarget.dataset.url, "_blank", "noopener,noreferrer");
+        });
         grid.appendChild(card);
       });
     }
@@ -1006,9 +784,25 @@
     /* ============================================================
        INIT
     ============================================================ */
-    document.getElementById("stat-total").textContent = products.length;
-    renderFilters();
-    renderProducts();
+    async function init() {
+      const info = document.getElementById("results-info");
+      info.textContent = "Memuat produk…";
+      try {
+        products = await loadProducts();
+        document.getElementById("stat-total").textContent = products.length;
+        renderFilters();
+        renderProducts();
+      } catch (err) {
+        console.error("Gagal memuat produk dari Supabase:", err);
+        info.innerHTML = 'Produk gagal dimuat. <a href="#" id="retry-load" style="color:var(--shopee-orange);font-weight:600">Coba lagi</a>';
+        document.getElementById("retry-load").addEventListener("click", e => {
+          e.preventDefault();
+          init();
+        });
+      }
+    }
+
+    init();
   </script>
 
 </body>
