@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Admin – Koleksi Affiliate</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--o:#EE4D2D;--od:#C73E24;--ol:#FFF0ED;--bg:#F7F7F8;--bd:#EAEAEA;--tx:#1A1A2E;--mu:#6B6B80}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5}
+  [hidden]{display:none!important}
+  input,select,textarea,button{font:inherit}
+  input,select,textarea{width:100%;padding:9px 12px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;color:var(--tx)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3px rgba(238,77,45,.12)}
+  label{display:block;font-size:12px;font-weight:600;color:var(--mu);margin:12px 0 4px}
+  .btn{border:1.5px solid var(--bd);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:500;white-space:nowrap}
+  .btn:hover{border-color:var(--o);color:var(--o)}
+  .btn.p{background:var(--o);border-color:var(--o);color:#fff}.btn.p:hover{background:var(--od);color:#fff}
+  .btn.d{color:#c0262d}.btn.s{padding:5px 10px;font-size:12px}
+  .card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:18px}
+  #login{max-width:380px;margin:12vh auto;padding:0 16px}
+  #login h1{color:var(--o);font-size:20px;margin-bottom:4px}
+  header{background:#fff;border-bottom:1px solid var(--bd);padding:12px 4vw;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+  header h1{font-size:16px;color:var(--o);margin-right:auto}
+  nav{display:flex;gap:6px}
+  nav .btn.on{background:var(--ol);border-color:var(--o);color:var(--o)}
+  main{padding:20px 4vw 60px;max-width:1100px;margin:0 auto}
+  .bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .bar input{flex:1;min-width:160px}.bar select{width:auto}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:middle}
+  th{font-size:12px;color:var(--mu);background:#FAFAFA}
+  td img{width:46px;height:46px;object-fit:cover;border-radius:8px;background:var(--ol)}
+  .wrap{overflow-x:auto}
+  .tag{display:inline-block;background:var(--ol);color:var(--od);border-radius:20px;padding:1px 10px;font-size:11px;font-weight:600}
+  .row{display:flex;gap:8px;align-items:center;margin-top:8px}.row input{flex:1}.row .n{width:80px;flex:none}
+  .cat{margin-bottom:14px}.cat h3{font-size:13px;color:var(--mu);margin:14px 0 2px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  dialog{border:0;border-radius:16px;padding:22px;width:min(640px,94vw);max-height:92vh;overflow:auto;margin:auto}
+  dialog::backdrop{background:rgba(0,0,0,.45)}
+  .prev{width:80px;height:80px;object-fit:cover;border-radius:10px;background:var(--ol);margin-top:6px}
+  .hint{font-size:12px;color:var(--mu);margin-top:6px}
+  #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#1A1A2E;color:#fff;padding:10px 18px;border-radius:30px;transition:.25s;z-index:99;max-width:90vw}
+  #toast.show{transform:translateX(-50%)}#toast.err{background:#c0262d}
+  @media(max-width:600px){.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<section id="login" hidden>
+  <div class="card">
+    <h1>🔐 Login Admin</h1>
+    <p class="hint">Masuk untuk mengelola produk dan tampilan website.</p>
+    <form id="lf">
+      <label>Email</label><input type="email" id="le" required autocomplete="username" />
+      <label>Password</label><input type="password" id="lp" required autocomplete="current-password" />
+      <button class="btn p" style="width:100%;margin-top:16px">Masuk</button>
+    </form>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <h1>⚙️ Panel Admin</h1>
+    <nav>
+      <button class="btn on" data-tab="prod">Produk</button>
+      <button class="btn" data-tab="cat">Kategori &amp; Jenis</button>
+      <button class="btn" data-tab="set">Pengaturan Situs</button>
+    </nav>
+    <a class="btn" href="index.html" target="_blank">Lihat situs</a>
+    <button class="btn" id="pw">Ganti password</button>
+    <button class="btn" id="out">Keluar</button>
+  </header>
+  <main id="view"></main>
+</div>
+
+<dialog id="dlg"></dialog>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL      = "https://pichjhizfecorogrojjt.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBpY2hqaGl6ZmVjb3JvZ3Jvamp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQzNTMsImV4cCI6MjExMTM2MDM1M30.h6Z1R1Jn4RLy3xOJZbSR0901x0_1bRpmSRxL_X1G3p8";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SET_FIELDS = [
+  ["page_title","Judul halaman (tab browser)"],["site_name","Nama toko (navbar)"],["logo_icon","Ikon logo (emoji)"],
+  ["hero_title","Judul utama"],["hero_subtitle","Sub judul"],["badge_3","Label badge ke-3"],
+  ["footer_tagline","Slogan footer"],["disclaimer","Disclaimer footer","area"],["copyright","Teks hak cipta"]
+];
+let S = {cats:[],types:[],prods:[],set:{}}, tab = "prod", q = "", fc = "";
+
+function toast(m, err){ const t=$("#toast"); t.textContent=m; t.className=err?"err show":"show"; clearTimeout(t._t); t._t=setTimeout(()=>t.className="",3500); }
+async function run(p){ const r = await p; if (r.error) { toast(r.error.message, 1); return null; } return r.data ?? true; }
+const cn = id => S.cats.find(c => c.id == id)?.name || "-";
+const tn = id => S.types.find(t => t.id == id)?.name || "";
+
+/* ---------- AUTH ---------- */
+async function enter(){
+  const { data:{ session } } = await db.auth.getSession();
+  if (!session) return show(false);
+  const { data: ok } = await db.rpc("is_admin");
+  if (!ok) { await db.auth.signOut(); toast("Akun ini bukan admin.", 1); return show(false); }
+  show(true); loadAll();
+}
+function show(app){ $("#login").hidden = app; $("#app").hidden = !app; }
+$("#lf").onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await db.auth.signInWithPassword({ email:$("#le").value.trim(), password:$("#lp").value });
+  if (error) return toast("Login gagal: " + error.message, 1);
+  $("#lp").value = ""; enter();
+};
+$("#out").onclick = async () => { await db.auth.signOut(); show(false); };
+$("#pw").onclick = async () => {
+  const p = prompt("Password baru (minimal 8 karakter):");
+  if (!p) return;
+  if (p.length < 8) return toast("Password minimal 8 karakter.", 1);
+  if (await run(db.auth.updateUser({ password:p }))) toast("Password diganti.");
+};
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+
+/* ---------- DATA ---------- */
+async function loadAll(){
+  const r = await Promise.all([
+    db.from("categories").select("*").order("sort_order").order("id"),
+    db.from("product_types").select("*").order("sort_order").order("id"),
+    db.from("products").select("*").order("sort_order").order("id"),
+    db.from("site_settings").select("*")
+  ]);
+  for (const x of r) if (x.error) return toast(x.error.message, 1);
+  S.cats = r[0].data; S.types = r[1].data; S.prods = r[2].data;
+  S.set = Object.fromEntries(r[3].data.map(x => [x.key, x.value]));
+  render();
+}
+function render(){ ({prod:viewProd, cat:viewCat, set:viewSet})[tab](); }
+
+/* ---------- PRODUK ---------- */
+function viewProd(){
+  $("#view").innerHTML = `
+    <div class="bar">
+      <input id="sq" placeholder="Cari produk…" value="${esc(q)}" />
+      <select id="sc"><option value="">Semua kategori</option>${S.cats.map(c=>`<option value="${c.id}" ${fc==c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+      <button class="btn p" id="addp">+ Tambah Produk</button>
+    </div>
+    <div class="wrap" id="plist"></div>`;
+  $("#sq").oninput = e => { q = e.target.value; list(); };
+  $("#sc").onchange = e => { fc = e.target.value; list(); };
+  $("#addp").onclick = () => form();
+  list();
+}
+function list(){
+  const rows = S.prods.filter(p => (!fc || p.category_id == fc) && (!q || p.name.toLowerCase().includes(q.toLowerCase())));
+  $("#plist").innerHTML = `<table><tr><th></th><th>Produk</th><th>Kategori / Jenis</th><th>Rating</th><th>Harga</th><th>Aktif</th><th></th></tr>` +
+    (rows.map(p => `<tr>
+      <td><img src="${esc(p.image_url)}" alt="" onerror="this.style.visibility='hidden'" /></td>
+      <td>${esc(p.name)}</td>
+      <td><span class="tag">${esc(cn(p.category_id))}</span> ${esc(tn(p.type_id))}</td>
+      <td>${Number(p.rating) || "-"}</td>
+      <td>${p.price ? "Rp " + Number(p.price).toLocaleString("id-ID") : "-"}</td>
+      <td><input type="checkbox" data-act="toggle" data-id="${p.id}" ${p.is_active?"checked":""} style="width:auto" /></td>
+      <td style="white-space:nowrap"><button class="btn s" data-act="edit" data-id="${p.id}">Edit</button>
+          <button class="btn s d" data-act="del" data-id="${p.id}">Hapus</button></td></tr>`).join("") ||
+      `<tr><td colspan="7" style="text-align:center;color:var(--mu);padding:30px">Belum ada produk.</td></tr>`) + `</table>`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]"); if (!b || !$("#plist")?.contains(b)) return;
+  const id = b.dataset.id, p = S.prods.find(x => x.id == id);
+  if (b.dataset.act === "edit") form(id);
+  if (b.dataset.act === "del" && confirm(`Hapus produk "${p.name}"?`)) { if (await run(db.from("products").delete().eq("id", id))) { toast("Produk dihapus."); loadAll(); } }
+});
+document.addEventListener("change", async e => {
+  const b = e.target.closest('[data-act="toggle"]'); if (!b) return;
+  if (await run(db.from("products").update({ is_active:b.checked }).eq("id", b.dataset.id))) { S.prods.find(x => x.id == b.dataset.id).is_active = b.checked; toast(b.checked ? "Produk ditampilkan." : "Produk disembunyikan."); }
+});
+
+function form(id){
+  const p = S.prods.find(x => x.id == id) || { is_active:true, rating:0, sort_order:0, category_id:S.cats[0]?.id };
+  const d = $("#dlg");
+  d.innerHTML = `<form id="pf"><h2 style="font-size:17px">${id ? "Edit" : "Tambah"} Produk</h2>
+    <label>Link affiliate ${id ? "" : "(tempel di sini, data produk terisi otomatis)"}</label>
+    <div class="row" style="margin-top:0"><input name="affiliate_url" value="${esc(p.affiliate_url)}" placeholder="https://s.shopee.co.id/xxxx" required />
+      <button type="button" class="btn" id="fb">Ambil data</button></div>
+    <div class="hint" id="fs"></div>
+    <label>Nama produk</label><input name="name" value="${esc(p.name)}" required />
+    <label>URL gambar</label><input name="image_url" value="${esc(p.image_url)}" />
+    <img class="prev" id="pv" src="${esc(p.image_url)}" alt="" onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'" />
+    <div class="g2"><div><label>Kategori</label><select name="category_id" required>${S.cats.map(c=>`<option value="${c.id}" ${p.category_id==c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select></div>
+      <div><label>Jenis / macam produk</label><select name="type_id"></select></div>
+      <div><label>Rating (0-5)</label><input name="rating" type="number" step="0.1" min="0" max="5" value="${p.rating ?? 0}" /></div>
+      <div><label>Harga (Rp, opsional)</label><input name="price" type="number" min="0" value="${p.price ?? ""}" /></div>
+      <div><label>Urutan tampil</label><input name="sort_order" type="number" value="${p.sort_order ?? 0}" /></div>
+      <div><label>&nbsp;</label><label style="display:flex;gap:8px;align-items:center;margin:0;padding-top:9px"><input type="checkbox" name="is_active" style="width:auto" ${p.is_active?"checked":""} /> Tampilkan di website</label></div></div>
+    <label>Deskripsi (opsional, ikut dicari pengunjung)</label><textarea name="description" rows="3">${esc(p.description)}</textarea>
+    <div class="row" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn" id="cl">Batal</button><button class="btn p">Simpan</button></div></form>`;
+  const f = $("#pf");
+  const fillTypes = () => {
+    const cid = f.category_id.value;
+    f.type_id.innerHTML = `<option value="">— tanpa jenis —</option>` + S.types.filter(t => t.category_id == cid).map(t => `<option value="${t.id}" ${p.type_id==t.id?"selected":""}>${esc(t.name)}</option>`).join("");
+  };
+  fillTypes(); f.category_id.onchange = () => { p.type_id = null; fillTypes(); };
+  f.image_url.oninput = () => { $("#pv").src = f.image_url.value; };
+  $("#cl").onclick = () => d.close();
+  const fetchInfo = async () => {
+    const url = f.affiliate_url.value.trim(), st = $("#fs"); if (!url) return;
+    st.textContent = "Mengambil data dari link…";
+    const { data, error } = await db.functions.invoke("fetch-product", { body:{ url } });
+    if (error || !data?.ok) { st.textContent = (data?.message || error?.message || "Gagal mengambil data.") + " Isi manual di bawah."; return; }
+    if (data.name) f.name.value = data.name;
+    if (data.image) { f.image_url.value = data.image; $("#pv").src = data.image; }
+    if (data.price) f.price.value = data.price;
+    if (data.rating) f.rating.value = data.rating;
+    if (data.description && !f.description.value) f.description.value = data.description;
+    st.textContent = "✅ Data terisi. Periksa, lalu pilih kategori & jenis, kemudian Simpan.";
+  };
+  $("#fb").onclick = fetchInfo;
+  if (!id) f.affiliate_url.addEventListener("paste", () => setTimeout(fetchInfo, 80));
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const v = new FormData(f), row = {
+      affiliate_url: v.get("affiliate_url").trim(), name: v.get("name").trim(), image_url: v.get("image_url").trim() || null,
+      category_id: Number(v.get("category_id")), type_id: v.get("type_id") ? Number(v.get("type_id")) : null,
+      rating: Number(v.get("rating")) || 0, price: v.get("price") ? Number(v.get("price")) : null,
+      sort_order: Number(v.get("sort_order")) || 0, description: v.get("description").trim() || null, is_active: f.is_active.checked
+    };
+    if (!row.category_id) return toast("Buat kategori dulu di tab Kategori & Jenis.", 1);
+    const ok = await run(id ? db.from("products").update(row).eq("id", id) : db.from("products").insert(row));
+    if (ok) { d.close(); toast("Produk disimpan."); loadAll(); }
+  };
+  d.showModal();
+}
+
+/* ---------- KATEGORI & JENIS ---------- */
+function viewCat(){
+  $("#view").innerHTML = `
+    <div class="card cat"><b>Tambah kategori</b>
+      <div class="row"><input id="nc" placeholder="Nama kategori, mis. Elektronik" /><input class="n" id="ncs" type="number" placeholder="Urutan" /><button class="btn p" data-c="addcat">Tambah</button></div></div>` +
+    S.cats.map(c => `<div class="card cat" data-row data-id="${c.id}">
+      <div class="row" style="margin:0"><input data-f="name" value="${esc(c.name)}" /><input class="n" data-f="sort" type="number" value="${c.sort_order}" />
+        <button class="btn s" data-c="savecat">Simpan</button><button class="btn s d" data-c="delcat">Hapus</button></div>
+      <h3>Jenis / macam produk dalam kategori ini</h3>
+      ${S.types.filter(t => t.category_id == c.id).map(t => `<div class="row" data-row data-id="${t.id}"><input data-f="name" value="${esc(t.name)}" /><input class="n" data-f="sort" type="number" value="${t.sort_order}" />
+        <button class="btn s" data-c="savetype">Simpan</button><button class="btn s d" data-c="deltype">Hapus</button></div>`).join("")}
+      <div class="row" data-row data-id="${c.id}"><input data-f="name" placeholder="+ Jenis baru, mis. Karpet" /><input class="n" data-f="sort" type="number" placeholder="Urutan" /><button class="btn s p" data-c="addtype">Tambah</button></div>
+    </div>`).join("");
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-c]"); if (!b) return;
+  const act = b.dataset.c, row = b.closest("[data-row]") || b.closest(".card");
+  const name = (row.querySelector('[data-f="name"]') || $("#nc")).value.trim();
+  const sort = Number((row.querySelector('[data-f="sort"]') || $("#ncs")).value) || 0, id = row.dataset.id;
+  let ok;
+  if (act === "addcat")  { if (!name) return; ok = await run(db.from("categories").insert({ name, sort_order:sort })); }
+  if (act === "savecat") ok = await run(db.from("categories").update({ name, sort_order:sort }).eq("id", id));
+  if (act === "delcat")  { if (!confirm("Hapus kategori ini beserta jenisnya? (Gagal jika masih ada produk di dalamnya)")) return; ok = await run(db.from("categories").delete().eq("id", id)); }
+  if (act === "addtype") { if (!name) return; ok = await run(db.from("product_types").insert({ category_id:id, name, sort_order:sort })); }
+  if (act === "savetype") ok = await run(db.from("product_types").update({ name, sort_order:sort }).eq("id", id));
+  if (act === "deltype") { if (!confirm("Hapus jenis ini? Produknya tetap ada, hanya jenisnya dikosongkan.")) return; ok = await run(db.from("product_types").delete().eq("id", id)); }
+  if (ok) { toast("Tersimpan."); loadAll(); }
+});
+
+/* ---------- PENGATURAN SITUS ---------- */
+function viewSet(){
+  $("#view").innerHTML = `<form class="card" id="sf" style="max-width:640px"><b>Teks &amp; tampilan website</b>` +
+    SET_FIELDS.map(([k, l, t]) => `<label>${l}</label>` + (t ? `<textarea name="${k}" rows="3">${esc(S.set[k])}</textarea>` : `<input name="${k}" value="${esc(S.set[k])}" />`)).join("") +
+    `<button class="btn p" style="margin-top:18px">Simpan pengaturan</button></form>`;
+  $("#sf").onsubmit = async e => {
+    e.preventDefault();
+    const rows = SET_FIELDS.map(([k]) => ({ key:k, value:e.target.elements[k].value }));
+    if (await run(db.from("site_settings").upsert(rows))) { toast("Pengaturan disimpan."); loadAll(); }
+  };
+}
+
+enter();
+</script>
+</body>
+</html>
