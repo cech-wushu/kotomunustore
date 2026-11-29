@@ -140,7 +140,7 @@ async function loadAll(){
   for (const x of r.slice(0, 4)) if (x.error) return toast(x.error.message, 1);
   S.cats = r[0].data; S.types = r[1].data; S.prods = r[2].data;
   S.set = Object.fromEntries(r[3].data.map(x => [x.key, x.value]));
-  S.rev = r[4].error ? [] : r[4].data;
+  S.revErr = r[4].error?.message || ""; S.rev = r[4].error ? [] : r[4].data;
   render();
 }
 function render(){ ({prod:viewProd, cat:viewCat, rev:viewRev, set:viewSet})[tab](); }
@@ -271,6 +271,7 @@ document.addEventListener("click", async e => {
 
 /* ---------- ULASAN PENGUNJUNG ---------- */
 function viewRev(){
+  if (S.revErr) return $("#view").innerHTML = `<div class="card"><b>Ulasan belum bisa dimuat</b><p class="hint">${esc(S.revErr)}<br>Pastikan file <code>supabase-site-reviews.sql</code> sudah dijalankan di SQL Editor Supabase.</p></div>`;
   $("#view").innerHTML = `<p class="hint" style="margin:0 0 10px">Ulasan website dari pengunjung (terbaru). Hilangkan centang untuk menyembunyikan ulasan dari website.</p><div class="wrap"><table>
     <tr><th>Pengunjung</th><th>Rating</th><th>Komentar</th><th>Tanggal</th><th>Tampil</th><th></th></tr>` +
     (S.rev.map(r => `<tr><td>${esc(r.name)}</td><td style="color:#FFB400;white-space:nowrap">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</td>
