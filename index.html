@@ -948,5 +948,32 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 </script>
+<script>
+let promptInstall;
+const btn = document.getElementById('btnInstall');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  promptInstall = e;
+  btn.style.display = 'block';
+});
+
+btn.addEventListener('click', async () => {
+  if (!promptInstall) return;
+  promptInstall.prompt();
+  const hasil = await promptInstall.userChoice;
+  if (hasil.outcome === 'accepted') {
+    btn.style.display = 'none';
+  }
+  promptInstall = null;
+});
+
+window.addEventListener('appinstalled', () => {
+  btn.style.display = 'none';
+});
+</script>
+<button id="btnInstall" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;background:#ff3b6a;color:#fff;border:none;padding:14px 28px;border-radius:999px;font-size:16px;font-weight:bold;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;">
+  📲 Install Aplikasi
+</button>
 </body>
 </html>
