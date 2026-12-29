@@ -975,5 +975,26 @@ window.addEventListener('appinstalled', () => {
 <button id="btnInstall" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;background:#ff3b6a;color:#fff;border:none;padding:14px 28px;border-radius:999px;font-size:16px;font-weight:bold;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;">
   📲 Install Aplikasi
 </button>
+<div id="hintIphone" style="display:none;position:fixed;bottom:20px;left:16px;right:16px;z-index:9999;background:#1e1e2a;color:#fff;padding:16px 44px 16px 16px;border-radius:16px;font-size:15px;line-height:1.5;box-shadow:0 4px 16px rgba(0,0,0,.4);">
+  <b>Install di iPhone:</b><br>
+    1. Tekan tombol <b>Share</b> ⬆️ di bawah Safari<br>
+    2. Pilih <b>Tambahkan ke Layar Utama</b><br>
+    3. Tekan <b>Tambah</b>
+  <button id="tutupHint" style="position:absolute;top:8px;right:12px;background:none;border:none;color:#aaa;font-size:20px;cursor:pointer;">✕</button>
+</div>
+<script>
+const isIphone = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const sudahInstall = window.navigator.standalone === true;
+const pernahTutup = localStorage.getItem('hintIphoneDitutup');
+
+if (isIphone && !sudahInstall && !pernahTutup) {
+  document.getElementById('hintIphone').style.display = 'block';
+}
+
+document.getElementById('tutupHint').addEventListener('click', () => {
+  document.getElementById('hintIphone').style.display = 'none';
+  localStorage.setItem('hintIphoneDitutup', '1');
+});
+</script>
 </body>
 </html>
